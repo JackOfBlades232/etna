@@ -58,6 +58,7 @@ struct ShaderProgramInfo
   const DescriptorSetInfo& getDescriptorSetInfo(uint32_t set) const;
 
   DsetBindingBuilder dsetBuilder(std::string_view name = "") const;
+  uint32_t dsetBinding(std::string_view name = "") const;
 
 private:
   ShaderProgramInfo(const ShaderProgramManager& manager, ShaderProgramId prog_id)

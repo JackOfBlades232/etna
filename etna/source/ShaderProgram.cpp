@@ -577,4 +577,16 @@ DsetBindingBuilder ShaderProgramInfo::dsetBuilder(std::string_view name) const
   return {};
 }
 
+uint32_t ShaderProgramInfo::dsetBinding(std::string_view name) const
+{
+  const auto& prog = mgr.getProgInternal(id);
+  for (const auto& parsetRef : prog.parameterSets)
+  {
+    if (name == parsetRef.name)
+      return parsetRef.dsetIndex;
+  }
+  ETNA_PANIC("Descriptor set \"{}\" not found for program {}", name.data(), prog.name);
+  return uint32_t(-1);
+}
+
 } // namespace etna

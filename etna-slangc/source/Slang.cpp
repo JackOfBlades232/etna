@@ -690,7 +690,8 @@ static void compile_dset_element(
     nestedDset.name = dsetName;
 
     slang::TypeLayoutReflection* implicitVarType = implicitVar->getTypeLayout();
-    [[maybe_unused]] auto slots = implicitVarType->getSize(slang::ParameterCategory::SubElementRegisterSpace);
+    [[maybe_unused]] auto slots =
+      implicitVarType->getSize(slang::ParameterCategory::SubElementRegisterSpace);
     assert(slots == 1);
     assert(arraySize == 1);
 
@@ -717,15 +718,15 @@ static void compile_dset_element(
       type_db,
       nestedDset,
       nestedCbuf,
-      field,
-      current_field_offset,
+      nullptr,
+      nullptr,
       true,
       leaf_name,
       program,
       innerType,
       {path.leaf, path.leaf, path.leaf},
       arraySize,
-      base_field_offset,
+      0,
       dsetName);
 
     break;
