@@ -2,8 +2,6 @@
 #ifndef ETNA_SLANG_SHADER_PARAMETERS_HPP_INCLUDED
 #define ETNA_SLANG_SHADER_PARAMETERS_HPP_INCLUDED
 
-#pragma optimize("", off)
-
 #include "SlangShaderFormat.hpp"
 #include "DescriptorSetLayout.hpp"
 #include "DescriptorSet.hpp"

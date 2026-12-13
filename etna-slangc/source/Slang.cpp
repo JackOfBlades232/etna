@@ -24,8 +24,6 @@
 #include <dlfcn.h>
 #endif
 
-#pragma optimize("", off)
-
 using namespace etna;
 
 // @TODO: proper error handling/reporting
