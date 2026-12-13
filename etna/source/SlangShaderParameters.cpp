@@ -136,6 +136,8 @@ DsetBindingBuilder DsetBindingBuilder::subtype(
 DsetBindingBuilder& DsetBindingBuilder::end()
 {
   ETNA_VERIFY(parent);
+  for (auto&& bind : builtBindings)
+    parent->builtBindings.push_back(std::move(bind));
   return *parent;
 }
 

@@ -24,6 +24,8 @@
 #include <dlfcn.h>
 #endif
 
+#pragma optimize("", off)
+
 using namespace etna;
 
 // @TODO: proper error handling/reporting
@@ -535,6 +537,8 @@ static void compile_dset_element(
       auto* nfield = typeRefl && ft->getSize(slang::ParameterCategory::DescriptorTableSlot) > 0
         ? &typeRefl->fields.emplace_back()
         : nullptr;
+      if (nfield)
+        nfield->name = fv->getName();
       auto* noff = nfield ? &innerOffset : nullptr;
       compile_dset_element(
         refl,

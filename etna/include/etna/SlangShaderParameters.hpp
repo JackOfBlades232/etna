@@ -2,6 +2,8 @@
 #ifndef ETNA_SLANG_SHADER_PARAMETERS_HPP_INCLUDED
 #define ETNA_SLANG_SHADER_PARAMETERS_HPP_INCLUDED
 
+#pragma optimize("", off)
+
 #include "SlangShaderFormat.hpp"
 #include "DescriptorSetLayout.hpp"
 #include "DescriptorSet.hpp"
@@ -104,6 +106,33 @@ public:
 
   DsetBindingBuilder subtype(
     std::string_view name, std::initializer_list<uint32_t> local_array_indices = {});
+
+  DsetBindingBuilder& setTex(
+    std::string_view name, ImageBinding&& value, uint32_t local_array_index)
+  {
+    return setTex(name, std::move(value), {local_array_index});
+  }
+  DsetBindingBuilder& setSmp(
+    std::string_view name, SamplerBinding&& value, uint32_t local_array_index)
+  {
+    return setSmp(name, std::move(value), {local_array_index});
+  }
+  DsetBindingBuilder& setBuf(
+    std::string_view name, BufferBinding&& value, uint32_t local_array_index)
+  {
+    return setBuf(name, std::move(value), {local_array_index});
+  }
+  DsetBindingBuilder& setCbuf(
+    std::string_view name, BufferBinding&& value, uint32_t local_array_index)
+  {
+    return setCbuf(name, std::move(value), {local_array_index});
+  }
+
+  DsetBindingBuilder subtype(std::string_view name, uint32_t local_array_index)
+  {
+    return subtype(name, {local_array_index});
+  }
+
   DsetBindingBuilder& end();
 
   DsetBindingDesc build();
